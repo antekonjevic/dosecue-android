@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_channel_reminders_name">Medication reminders</string>
+    <string name="notification_channel_reminders_description">Reminders to take your medications</string>
+    <!-- %1$s = medication name, %2$s = dosage, e.g. "Ibuprofen 200 mg" -->
+    <string name="notification_title">%1$s %2$s</string>
+    <string name="notification_reminder_text">Time to take your medication</string>
+    <string name="notification_missed_text">Dose marked as missed</string>
+    <string name="notification_action_taken">Taken</string>
+    <string name="notification_action_skip">Skip</string>
+    <string name="notification_action_snooze">Snooze</string>
+</resources>

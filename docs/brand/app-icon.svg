@@ -1,0 +1,13 @@
+<!--
+  DoseCue app icon, master artwork. 108x108 is the adaptive-icon canvas; the launcher shows the
+  central 72x72 and may mask it to any shape, so the capsule stays inside the 66-unit safe circle.
+  The Android vectors (res/drawable/ic_launcher_*.xml) use these exact paths; legacy PNGs and the
+  store icon are rendered from this file by scripts/generate-icons.sh.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <rect width="108" height="108" fill="#00796B"/>
+  <g transform="rotate(-45 54 54)">
+    <path d="M53.25,41 L39,41 A13,13 0 0 0 39,67 L53.25,67 Z" fill="#FFFFFF"/>
+    <path d="M54.75,41 L69,41 A13,13 0 0 1 69,67 L54.75,67 Z" fill="#B2DFDB"/>
+  </g>
+</svg>

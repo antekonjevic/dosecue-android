@@ -1,0 +1,25 @@
+<resources>
+    <string name="dose_status_pending">Pending</string>
+    <string name="dose_status_taken">Taken</string>
+    <string name="dose_status_skipped">Skipped</string>
+    <string name="dose_status_missed">Missed</string>
+    <string name="dose_status_snoozed">Snoozed</string>
+
+    <string name="frequency_daily">Daily</string>
+    <string name="frequency_twice_daily">Twice daily</string>
+    <string name="frequency_every_other_day">Every other day</string>
+    <string name="frequency_weekly">Weekly</string>
+    <string name="frequency_custom">Custom</string>
+
+    <string name="exact_alarm_banner_title">Reminders may arrive late</string>
+    <string name="exact_alarm_banner_text">Allow DoseCue to set alarms and reminders so doses are announced on time.</string>
+    <string name="exact_alarm_banner_action">Allow</string>
+
+    <!-- Dashboard progress, e.g. "2 of 5 doses done" -->
+    <plurals name="dose_progress">
+        <item quantity="one">%1$d of %2$d dose done</item>
+        <item quantity="other">%1$d of %2$d doses done</item>
+    </plurals>
+    <!-- e.g. "40%" -->
+    <string name="percent">%1$d%%</string>
+</resources>

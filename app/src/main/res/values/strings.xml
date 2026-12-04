@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">DoseCue</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="notifications_disabled_title">Notifications are off</string>
+    <string name="notifications_disabled_text">DoseCue can only remind you about your medications if it may show notifications. You can turn them on in Settings.</string>
+    <string name="notifications_disabled_action">Open settings</string>
+    <string name="notifications_disabled_dismiss">Not now</string>
+</resources>

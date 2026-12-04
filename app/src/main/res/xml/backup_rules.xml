@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup policy for Android 11 and lower (API 23-30); data_extraction_rules.xml covers API 31+.
+    Same content: database + DataStore. requireFlags="clientSideEncryption" (API 28+) skips the
+    cloud backup unless it is encrypted with the user's lock screen credential.
+-->
+<full-backup-content>
+    <include domain="database" path="." requireFlags="clientSideEncryption" />
+    <include domain="file" path="datastore/" requireFlags="clientSideEncryption" />
+</full-backup-content>

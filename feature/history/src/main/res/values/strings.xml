@@ -1,0 +1,22 @@
+<resources>
+    <string name="history_title">Adherence</string>
+    <string name="history_this_week">This week</string>
+    <string name="history_this_month">This month</string>
+    <!-- e.g. "85%" -->
+    <string name="history_percent">%1$d%%</string>
+    <string name="history_last_7_days">Last 7 days</string>
+    <string name="history_hint">Tap a day above to view and edit individual doses.</string>
+    <string name="history_unknown_medication">Deleted medication</string>
+    <!-- Screen-reader description of one chart bar, e.g. "Monday: 2 of 3 doses taken" -->
+    <plurals name="history_bar_description">
+        <item quantity="one">%1$s: %2$d of %3$d dose taken</item>
+        <item quantity="other">%1$s: %2$d of %3$d doses taken</item>
+    </plurals>
+    <string name="history_bar_action">show doses</string>
+    <string name="history_edit_title">Edit dose</string>
+    <!-- e.g. "Scheduled: Friday, Feb 13 at 8:00 AM" -->
+    <string name="history_edit_scheduled">Scheduled: %1$s at %2$s</string>
+    <string name="history_edit_status">Status</string>
+    <string name="history_edit_save">Save</string>
+    <string name="history_edit_cancel">Cancel</string>
+</resources>

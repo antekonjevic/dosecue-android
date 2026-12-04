@@ -1,0 +1,42 @@
+<resources>
+    <!-- List -->
+    <string name="medications_title">Medications</string>
+    <string name="medications_empty">No medications added yet.</string>
+    <string name="medications_add">Add medication</string>
+    <!-- e.g. "200 mg · Daily" -->
+    <string name="medications_item_summary">%1$s · %2$s</string>
+    <string name="medications_delete">Delete</string>
+    <string name="medications_delete_title">Delete medication</string>
+    <string name="medications_delete_message">Delete %1$s? This also removes all of its dose history.</string>
+    <string name="medications_cancel">Cancel</string>
+    <string name="navigate_back">Back</string>
+
+    <!-- Form -->
+    <string name="medication_form_title_add">Add medication</string>
+    <string name="medication_form_title_edit">Edit medication</string>
+    <string name="medication_form_name">Medication name</string>
+    <string name="medication_form_name_hint">e.g. Aspirin</string>
+    <string name="medication_form_dosage">Dosage</string>
+    <string name="medication_form_custom_dosage">Custom dosage</string>
+    <string name="medication_form_custom_dosage_hint">e.g. 100 mg</string>
+    <string-array name="medication_form_dosage_presets">
+        <item>1 tablet</item>
+        <item>2 tablets</item>
+        <item>Half tablet</item>
+    </string-array>
+    <string name="medication_form_frequency">Frequency</string>
+    <string name="medication_form_times">Reminder times</string>
+    <string name="medication_form_add_time">Add time</string>
+    <!-- e.g. "Remove 8:00 AM" -->
+    <string name="medication_form_remove_time">Remove %1$s</string>
+    <string name="medication_form_days">Days of the week</string>
+    <string name="medication_form_end_date">End date</string>
+    <string name="medication_form_select_date">Select date</string>
+    <string name="medication_form_notes">Notes (optional)</string>
+    <string name="medication_form_notes_hint">e.g. Take with food</string>
+    <string name="medication_form_save">Save medication</string>
+    <string name="medication_form_update">Update medication</string>
+    <string name="medication_form_ok">OK</string>
+    <string name="medication_form_cancel">Cancel</string>
+    <string name="medication_form_error_required">Required</string>
+</resources>

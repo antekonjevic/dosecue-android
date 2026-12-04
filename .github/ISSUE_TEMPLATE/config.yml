@@ -1,0 +1,7 @@
+# Blank issues stay available for questions and proposals (CONTRIBUTING.md asks for an issue
+# before a new feature). Security problems are sent to the private reporting form instead.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/antekonjevic/dosecue-android/security/policy
+    about: Please report security problems privately, not in a public issue.

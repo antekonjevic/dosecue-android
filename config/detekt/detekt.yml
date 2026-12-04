@@ -1,0 +1,123 @@
+# Detekt configuration: only deviations from detekt's defaults (buildUponDefaultConfig = true).
+# Every override says why. Compose rules come from io.nlopez.compose.rules (see build.gradle.kts).
+
+naming:
+  FunctionNaming:
+    # Composable functions are PascalCase by Compose convention.
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    # Allows `private val VIBRATION_PATTERN` style constants that can't be `const`.
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+  MatchingDeclarationName:
+    # ktlint's `filename` rule already enforces this, and handles files such as XNavigation.kt
+    # that pair a route class with its NavGraphBuilder/NavController extension functions.
+    active: false
+
+complexity:
+  LongParameterList:
+    # Stateless Compose screens take state plus one callback per action, by design; @Inject
+    # constructors list dependencies explicitly (a long list is visible in review, not hidden).
+    ignoreAnnotated: ['Composable', 'Inject']
+    # Parameters with defaults (test-data builders, options) don't burden callers.
+    ignoreDefaultParameters: true
+  LongMethod:
+    # Composables read top-to-bottom like layout; length is not complexity there.
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    # A `when` over a sealed type with one line per case is the clearest form, not complexity.
+    ignoreSimpleWhenEntries: true
+  TooManyFunctions:
+    # Count what a reader has to understand from outside: public, non-overridden functions.
+    ignorePrivate: true
+    ignoreOverridden: true
+    ignoreAnnotatedFunctions: ['TypeConverter', 'Preview']
+
+style:
+  MaxLineLength:
+    # Same limit as ktlint (.editorconfig), so the two tools never disagree.
+    maxLineLength: 140
+  ReturnCount:
+    # Early returns are idiomatic Kotlin and keep the main path unindented; the reminder handler
+    # and the schedule search read best as a sequence of "done here" exits.
+    active: false
+  MagicNumber:
+    # Layout sizes (dp) and preview/test data are literal by nature.
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    # Overrides detekt's default excludes, so test folders are listed again here.
+    excludes: ['**/test/**', '**/androidTest/**', '**/core/testing/**']
+  UnusedPrivateMember:
+    # @Preview functions are used by the IDE, not by code.
+    ignoreAnnotated: ['Preview']
+
+
+# Compose rules (io.nlopez.compose.rules 0.4.28, the last release for detekt 1.x). Each rule must be
+# enabled explicitly; this is the library's reference config, unchanged. https://mrmans0n.github.io/compose-rules/
+Compose:
+  ComposableAnnotationNaming:
+    active: true
+  ComposableNaming:
+    active: true
+  ComposableParamOrder:
+    active: true
+  CompositionLocalAllowlist:
+    active: true
+    # Theme extension colours are the textbook legitimate CompositionLocal.
+    allowedCompositionLocals: ['LocalStatusColors']
+  CompositionLocalNaming:
+    active: true
+  ContentEmitterReturningValues:
+    active: true
+  ContentSlotReused:
+    active: true
+  ContentTrailingLambda:
+    active: true
+  DefaultsVisibility:
+    active: true
+  LambdaParameterEventTrailing:
+    active: true
+  LambdaParameterInRestartableEffect:
+    active: true
+  Material2:
+    active: false
+  ModifierClickableOrder:
+    active: true
+  ModifierComposed:
+    active: true
+  ModifierMissing:
+    active: true
+  ModifierNaming:
+    active: true
+  ModifierNotUsedAtRoot:
+    active: true
+  ModifierReused:
+    active: true
+  ModifierWithoutDefault:
+    active: true
+  MultipleEmitters:
+    active: true
+  MutableParams:
+    active: true
+  MutableStateAutoboxing:
+    active: true
+  MutableStateParam:
+    active: true
+  ParameterNaming:
+    active: true
+  PreviewAnnotationNaming:
+    active: true
+  PreviewNaming:
+    active: false
+  PreviewPublic:
+    active: true
+  RememberContentMissing:
+    active: true
+  RememberMissing:
+    active: true
+  UnstableCollections:
+    active: false
+  ViewModelForwarding:
+    active: true
+  ViewModelInjection:
+    active: true

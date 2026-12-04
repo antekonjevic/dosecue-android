@@ -1,0 +1,72 @@
+# Builds a signed release when a version tag is pushed (git tag v1.2.3 && git push origin v1.2.3),
+# and drafts a GitHub release with the App Bundle for Google Play, an APK, and the R8 mapping file.
+# Publishing to Play stays a deliberate, manual step.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build signed release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # create the draft GitHub release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # The tag must match the version in app/build.gradle.kts, so a release can't be built from
+      # a commit whose version was never bumped.
+      - name: Check tag matches app version
+        run: |
+          version=$(sed -n 's/^val appVersion = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match appVersion $version in app/build.gradle.kts"
+            exit 1
+          fi
+
+      - name: Same checks as CI
+        run: ./gradlew verify -PwarningsAsErrors=true
+
+      # Repository secrets (Settings > Secrets and variables > Actions):
+      #   DOSECUE_KEYSTORE_BASE64 (base64 of the upload keystore), DOSECUE_KEYSTORE_PASSWORD,
+      #   DOSECUE_KEY_ALIAS, DOSECUE_KEY_PASSWORD. The keystore is written to the runner's temp dir only.
+      - name: Build signed App Bundle and APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DOSECUE_KEYSTORE_BASE64 }}
+          DOSECUE_KEYSTORE_PASSWORD: ${{ secrets.DOSECUE_KEYSTORE_PASSWORD }}
+          DOSECUE_KEY_ALIAS: ${{ secrets.DOSECUE_KEY_ALIAS }}
+          DOSECUE_KEY_PASSWORD: ${{ secrets.DOSECUE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Signing secrets are not configured; see the comment above this step."
+            exit 1
+          fi
+          export DOSECUE_KEYSTORE_FILE="$RUNNER_TEMP/upload.keystore"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$DOSECUE_KEYSTORE_FILE"
+          ./gradlew :app:bundleRelease :app:assembleRelease
+
+      - name: Draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Release notes: this version's section of CHANGELOG.md.
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          cp app/build/outputs/bundle/release/app-release.aab "dosecue-$version.aab"
+          cp app/build/outputs/apk/release/app-release.apk "dosecue-$version.apk"
+          cp app/build/outputs/mapping/release/mapping.txt "dosecue-$version-mapping.txt"
+          gh release create "$GITHUB_REF_NAME" --draft --title "DoseCue $version" --notes-file notes.md \
+            "dosecue-$version.aab" "dosecue-$version.apk" "dosecue-$version-mapping.txt"

@@ -1,0 +1,11 @@
+<resources>
+    <string name="dashboard_title">Today</string>
+    <string name="dashboard_empty">No medications scheduled.</string>
+    <string name="dashboard_empty_action">Add a medication</string>
+    <string name="dashboard_section_due">Due soon</string>
+    <string name="dashboard_section_completed">Completed today</string>
+    <string name="dashboard_section_later">Later today</string>
+    <!-- e.g. "200 mg at 8:00 AM" -->
+    <string name="dashboard_dose_detail">%1$s at %2$s</string>
+    <string name="dashboard_mark_taken">Mark as taken</string>
+</resources>

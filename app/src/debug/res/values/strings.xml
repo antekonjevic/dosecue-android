@@ -1,0 +1,4 @@
+<resources>
+    <!-- Debug builds install next to the release app (".debug" id); the label tells them apart. -->
+    <string name="app_name">DoseCue Debug</string>
+</resources>

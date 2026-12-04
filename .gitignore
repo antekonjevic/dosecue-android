@@ -1,0 +1,24 @@
+# Gradle / Kotlin build output
+.gradle/
+.kotlin/
+build/
+
+# Machine-specific configuration (SDK path, signing secrets)
+local.properties
+keystore.properties
+
+# Signing keys must never be committed
+*.keystore
+*.jks
+
+# IDE: Android Studio regenerates .idea from the Gradle build
+.idea/
+*.iml
+captures/
+
+# Native build output
+.externalNativeBuild/
+.cxx/
+
+# OS junk
+.DS_Store

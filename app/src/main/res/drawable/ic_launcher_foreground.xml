@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Adaptive icon foreground: a two-tone capsule, kept inside the 66dp safe zone so no launcher
+    mask (circle, squircle, teardrop) can clip it. Master artwork: docs/brand/app-icon.svg
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-45">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M53.25,41 L39,41 A13,13 0 0 0 39,67 L53.25,67 Z" />
+        <path
+            android:fillColor="#B2DFDB"
+            android:pathData="M54.75,41 L69,41 A13,13 0 0 1 69,67 L54.75,67 Z" />
+    </group>
+</vector>

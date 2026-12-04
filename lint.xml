@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Android Lint configuration for every module (wired up in the app convention plugin). -->
+<lint>
+    <!--
+        Creating CompositionLocals is discouraged (they are implicit dependencies). Theme extension
+        colours are the textbook exception; detekt's Compose rules use the same allowlist.
+    -->
+    <issue id="ComposeCompositionLocalUsage">
+        <option name="allowed-composition-locals" value="LocalStatusColors" />
+    </issue>
+</lint>

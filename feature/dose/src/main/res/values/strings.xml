@@ -1,0 +1,11 @@
+<resources>
+    <string name="dose_not_found">This medication no longer exists.</string>
+    <string name="dose_action_taken">Taken</string>
+    <string name="dose_action_skip">Skip</string>
+    <string name="dose_action_snooze">Snooze</string>
+    <!-- e.g. "3 of 5 doses done today"; quantity follows the total -->
+    <plurals name="dose_today_progress">
+        <item quantity="one">%1$d of %2$d dose done today</item>
+        <item quantity="other">%1$d of %2$d doses done today</item>
+    </plurals>
+</resources>

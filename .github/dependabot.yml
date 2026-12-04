@@ -1,0 +1,30 @@
+# Dependabot proposes dependency updates as pull requests; CI then proves (or disproves) them.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    # Libraries that are released and tested together are updated together.
+    groups:
+      kotlin-and-ksp:
+        patterns: ["org.jetbrains.kotlin*", "com.google.devtools.ksp*"]
+      androidx:
+        patterns: ["androidx.*"]
+      hilt:
+        patterns: ["com.google.dagger*"]
+      testing:
+        patterns: ["junit*", "io.mockk*", "app.cash.turbine*", "org.robolectric*", "io.github.takahirom.roborazzi*"]
+      code-quality:
+        patterns: ["com.diffplug.spotless*", "com.pinterest.ktlint*", "io.gitlab.arturbosch.detekt*", "io.nlopez.compose.rules*", "com.slack.lint.compose*"]
+    ignore:
+      # 0.5+ requires detekt 2 (see the note in gradle/libs.versions.toml); move both together.
+      - dependency-name: "io.nlopez.compose.rules:detekt"
+        versions: [">= 0.5.0"]
+
+  # Keeps the SHA-pinned actions in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
