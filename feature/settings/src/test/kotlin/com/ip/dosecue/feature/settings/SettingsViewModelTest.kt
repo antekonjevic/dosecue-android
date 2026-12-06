@@ -35,13 +35,18 @@ class SettingsViewModelTest {
     private val preferences = FakeUserPreferencesRepository()
     private val doseLogs = FakeDoseLogRepository()
 
-    /** Records what would be written; `android.net.Uri` is only a stub on the JVM, so return a mock. */
+    /**
+     * Records what would be written; `android.net.Uri` is only a stub on the JVM, so hand back a mock.
+     * The mock is created up front: MockK's first use bootstraps its agent, which on a cold CI runner
+     * takes longer than Turbine's 3-second wall-clock timeout if it happens inside `awaitItem()`.
+     */
     private class FakeExportFileWriter(private val fail: Boolean = false) : ExportFileWriter {
         val written = mutableListOf<String>()
+        val uri: Uri = mockk()
         override suspend fun write(json: String): Uri {
             if (fail) throw IOException("disk full")
             written += json
-            return mockk()
+            return uri
         }
     }
 
@@ -94,7 +99,7 @@ class SettingsViewModelTest {
         val vm = viewModel(writer)
         vm.exportReady.test {
             vm.onExportData()
-            awaitItem()
+            assertEquals(writer.uri, awaitItem())
         }
         assertTrue(writer.written.single().contains("\"appVersion\": \"2.0\""))
         assertFalse(vm.uiState.value.isExporting)
