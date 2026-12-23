@@ -7,6 +7,15 @@ All notable changes to DoseCue are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-23
+
+Maintenance release: updated libraries, no new features. Still supports Android 7.0 and later.
+
+### Changed
+- Updated the libraries the app is built with: Compose BOM 2026.12.00, Hilt 2.61, AndroidX Core
+  1.20.0 and Activity 1.13.1.
+- Updated the build and test tooling: Gradle 9.9.4, KSP 2.3.16, Roborazzi 1.82.0 and the CI actions.
+
 ## [1.0.0] - 2026-12-03
 
 First production-ready release.

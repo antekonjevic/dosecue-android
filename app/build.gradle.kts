@@ -11,7 +11,7 @@ plugins {
 
 // The app version, in one place. versionCode is derived so it always grows with the version and
 // can never be forgotten: 1.2.3 -> 10203. (Release notes: CHANGELOG.md; release tags: v1.2.3.)
-val appVersion = "1.0.0"
+val appVersion = "1.0.1"
 val (versionMajor, versionMinor, versionPatch) = appVersion.split(".").map(String::toInt)
 
 /**
