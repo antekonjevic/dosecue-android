@@ -43,7 +43,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Formatting, static analysis, lint, unit and screenshot tests, coverage
-        run: ./gradlew verify
+        run: ./gradlew verify koverHtmlReport
 
       - name: Release build (shrunk with R8; unsigned, CI has no signing key)
         run: ./gradlew :app:assembleRelease
@@ -103,12 +103,21 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Compiling and running emulators at the same time can exhaust the runner's memory, which kills
+      # the job with "The operation was canceled". So build first, then stop Gradle to free its memory.
+      - name: Build the app and its instrumented tests
+        run: |
+          ./gradlew assembleDebugAndroidTest
+          ./gradlew --stop
+
       # Gradle downloads, boots and shuts down the emulator (see build-logic/.../ManagedDevices.kt).
-      # Runs the database/migration tests and the end-to-end test.
+      # Runs the database/migration tests and the end-to-end test, one emulator at a time (by default
+      # each module with tests boots its own, in parallel).
       - name: Instrumented tests on a Gradle managed device (API 36)
         run: >
           ./gradlew pixel6Api36DebugAndroidTest
           -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
+          -Pandroid.experimental.testOptions.managedDevices.maxConcurrentDevices=1
 
       - name: Upload device test reports
         if: failure()
