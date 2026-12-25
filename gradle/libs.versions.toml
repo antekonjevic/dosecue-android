@@ -4,7 +4,7 @@
 [versions]
 # Latest stable releases as of 2026-12. Dependabot proposes updates (see .github/dependabot.yml).
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # Since 2.3, KSP is versioned independently of Kotlin.
 ksp = "2.3.16"
 composeBom = "2026.12.00"
